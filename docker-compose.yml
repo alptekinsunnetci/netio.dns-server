@@ -1,0 +1,34 @@
+services:
+  netio-dns-server:
+    build: .
+    image: netio.dns-server:latest
+    container_name: netio-dns-server
+    restart: unless-stopped
+    ports:
+      - "53:53/udp"
+      - "53:53/tcp"
+      - "8080:8080"
+      # - "9090:9090"   # Prometheus metrics
+      # Uncomment for DoH/DoT with TLS certificates
+      # - "443:443"
+      # - "853:853"
+    volumes:
+      - dns-data:/data
+      # Uncomment to mount TLS certificates for DoH/DoT/HTTPS
+      # - ./certs:/certs:ro
+    environment:
+      - TZ=UTC
+      # - NETIODNS_RESOLVER=true
+      # - NETIODNS_RECURSION_ALLOW=10.0.0.0/8,192.168.0.0/16
+    # Uncomment and adjust for DoH/DoT
+    # command: ["-data-dir", "/data", "-zones-dir", "/data/zones", "-log-dir", "/data/logs",
+    #           "-listen-udp", ":53", "-listen-tcp", ":53", "-http", ":8080",
+    #           "-doh", ":443", "-dot", ":853", "-tls-cert", "/certs/cert.pem", "-tls-key", "/certs/key.pem"]
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "3"
+
+volumes:
+  dns-data:

@@ -1,0 +1,49 @@
+# Build output
+bin/
+*.exe
+*.exe~
+*.dll
+*.so
+*.dylib
+
+# Data directories
+data/
+logs/
+dns/
+
+# Database files
+*.db
+*.db-wal
+*.db-shm
+
+# Backup files
+*.bak
+
+# Environment
+.env
+.env.*
+!.env.example
+.jwt-secret
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# OS
+.DS_Store
+Thumbs.db
+
+# GeoIP database
+*.mmdb
+
+# Temporary
+tmp/
+*.tmp
+*.log
+
+# Local tooling and design drafts (not part of the product)
+.claude/
+yeniweb/

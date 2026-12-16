@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>netio.dns-server</title>
+    <meta name="robots" content="noindex, nofollow">
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%236366f1'/%3E%3Ctext x='16' y='22' font-family='Arial' font-size='15' font-weight='bold' fill='white' text-anchor='middle'%3EN%3C/text%3E%3C/svg%3E">
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+    <div id="app">
+        <!-- Login Page -->
+        <div id="login-page" class="login-container" style="display:none">
+            <div class="login-box">
+                <h1>netio<span class="accent">.dns</span><span class="brand-suffix">-server</span></h1>
+                <p class="subtitle" data-i18n="login.subtitle">DNS Management Panel</p>
+                <form id="login-form">
+                    <div class="form-group">
+                        <label data-i18n="login.username">Username</label>
+                        <input type="text" id="login-username" required autocomplete="username">
+                    </div>
+                    <div class="form-group">
+                        <label data-i18n="login.password">Password</label>
+                        <input type="password" id="login-password" required autocomplete="current-password">
+                    </div>
+                    <button type="submit" class="btn btn-primary btn-block" data-i18n="login.signIn">Sign In</button>
+                    <div id="login-error" class="error-msg" style="display:none"></div>
+                </form>
+                <p class="login-version" id="login-version">netio.dns-server</p>
+            </div>
+        </div>
+
+        <!-- Main Layout -->
+        <div id="main-layout" style="display:none">
+            <!-- Mobile top bar -->
+            <div class="mobile-topbar" id="mobile-topbar">
+                <div class="mobile-topbar-left">
+                    <button class="hamburger-btn" id="hamburger-btn" onclick="toggleSidebar()"><span class="nav-icon icon-menu icon-lg"></span></button>
+                    <h2 id="mobile-page-title">Dashboard</h2>
+                </div>
+                <div class="mobile-topbar-actions">
+                    <span id="mobile-lang-select"></span>
+                    <button class="theme-toggle-btn" onclick="Theme.toggle()"><span class="nav-icon icon-sun"></span></button>
+                </div>
+            </div>
+            <!-- Sidebar overlay -->
+            <div class="sidebar-overlay" id="sidebar-overlay" onclick="toggleSidebar()"></div>
+            <nav id="sidebar">
+                <div class="sidebar-header">
+                    <div class="sidebar-logo">
+                        <div class="sidebar-logo-icon"><span class="nav-icon icon-zones"></span></div>
+                        <h2>netio<span class="accent">.dns</span><span class="brand-suffix">-server</span></h2>
+                    </div>
+                    <div class="sidebar-header-actions">
+                        <span id="sidebar-lang-select"></span>
+                        <button class="theme-toggle-btn" onclick="Theme.toggle()"><span class="nav-icon icon-sun"></span></button>
+                    </div>
+                </div>
+                <ul id="nav-menu"></ul>
+                <div class="sidebar-footer">
+                    <div class="sidebar-user"><span id="user-info"></span><small id="sidebar-version" class="sidebar-version"></small></div>
+                    <button id="logout-btn" class="btn btn-sm btn-outline"><span class="nav-icon icon-logout"></span> <span data-i18n="common.logout">Logout</span></button>
+                </div>
+            </nav>
+            <main id="content">
+                <header id="desktop-header" class="desktop-header">
+                    <h1 id="header-page-title"></h1>
+                    <div class="header-actions">
+                        <span id="header-lang-select"></span>
+                        <button class="theme-toggle-btn" onclick="Theme.toggle()"><span class="nav-icon icon-sun"></span></button>
+                    </div>
+                </header>
+                <div id="page-content"></div>
+            </main>
+        </div>
+    </div>
+
+    <!-- Toast container -->
+    <div id="toast-container"></div>
+
+    <!-- Modal container -->
+    <div id="modal-overlay" class="modal-overlay" style="display:none">
+        <div id="modal-box" class="modal-box">
+            <div class="modal-header">
+                <h3 id="modal-title"></h3>
+                <button class="modal-close" onclick="closeModal()">&times;</button>
+            </div>
+            <div id="modal-body"></div>
+        </div>
+    </div>
+
+    <script src="/js/api.js"></script>
+    <script src="/js/i18n.js"></script>
+    <script src="/js/components/toast.js"></script>
+    <script src="/js/components/modal.js"></script>
+    <script src="/js/components/table.js"></script>
+    <script src="/js/pages/login.js"></script>
+    <script src="/js/pages/dashboard.js"></script>
+    <script src="/js/pages/zones.js"></script>
+    <script src="/js/pages/zone-detail.js"></script>
+    <script src="/js/pages/querylog.js"></script>
+    <script src="/js/pages/blocklist.js"></script>
+    <script src="/js/pages/profiles.js"></script>
+    <script src="/js/pages/cache.js"></script>
+    <script src="/js/pages/users.js"></script>
+    <script src="/js/pages/lookup.js"></script>
+    <script src="/js/pages/cluster.js"></script>
+    <script src="/js/pages/settings.js"></script>
+    <script src="/js/pages/templates.js"></script>
+    <script src="/js/pages/profile.js"></script>
+    <script src="/js/pages/help.js"></script>
+    <script src="/js/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,46 @@
+name: CI
+
+on:
+  push:
+    branches: [main, master]
+  pull_request:
+    branches: [main, master]
+
+jobs:
+  build-and-test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Go
+        uses: actions/setup-go@v5
+        with:
+          go-version: '1.25'
+
+      - name: Download dependencies
+        run: go mod download
+
+      - name: Format
+        run: test -z "$(gofmt -l cmd internal web)"
+
+      - name: Vet
+        run: go vet ./...
+
+      - name: Build
+        run: CGO_ENABLED=0 go build -trimpath -ldflags "-s -w" -o bin/netio.dns-server ./cmd/netio.dns-server
+
+      - name: Test
+        run: go test -race -count=1 ./...
+
+      - name: JavaScript syntax
+        run: for f in web/js/*.js web/js/pages/*.js web/js/components/*.js; do node --check "$f"; done
+
+  docker:
+    runs-on: ubuntu-latest
+    needs: build-and-test
+    if: github.event_name == 'push'
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Build Docker image
+        run: docker build -t netio.dns-server:latest .
